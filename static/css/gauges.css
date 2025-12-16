@@ -1,0 +1,264 @@
+/**
+ * Styles pour les jauges circulaires et les indicateurs de risque
+ * Utilisé par le module Anacarde pour afficher les risques et la santé
+ */
+
+/* Conteneur principal des jauges */
+.risk-gauges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 1rem 0;
+    gap: 1.5rem;
+}
+
+/* Conteneur individuel de gauge */
+.gauge-container {
+    text-align: center;
+    width: 45%;
+    min-width: 200px;
+}
+
+/* Jauge circulaire */
+.gauge {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #f3f3f3;
+}
+
+.gauge-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+}
+
+.gauge-fill {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 50%, var(--color) 50%);
+    --color: #4CAF50;
+    transform-origin: right center;
+    transform: rotate(0deg);
+    transition: transform 1s ease-out;
+}
+
+.gauge-cover {
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    background-color: white;
+    border-radius: 50%;
+    top: 12.5%;
+    left: 12.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.gauge-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.gauge-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Détails sous la jauge */
+.gauge-details {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    min-height: 2.5rem;
+    font-style: italic;
+}
+
+/* Liste des facteurs de risque */
+.risk-factors {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border-left: 4px solid #ccc;
+}
+
+.risk-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.risk-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+}
+
+.risk-list li:last-child {
+    border-bottom: none;
+}
+
+.risk-list li::before {
+    content: "•";
+    margin-right: 0.5rem;
+    color: #999;
+}
+
+/* Niveaux de risque */
+.high-risk {
+    color: #F44336;
+    border-left: 3px solid #F44336;
+    padding-left: 0.5rem !important;
+}
+
+/* CORRECTION: Icône seulement pour les listes, pas pour les card-value */
+.risk-list .high-risk::before {
+    content: "⚠️";
+    color: #F44336;
+}
+
+.card-value.high-risk::before {
+    content: "";
+}
+
+.medium-risk {
+    color: #FF9800;
+    border-left: 3px solid #FF9800;
+    padding-left: 0.5rem !important;
+}
+
+/* CORRECTION: Icône seulement pour les listes, pas pour les card-value */
+.risk-list .medium-risk::before {
+    content: "⚠";
+    color: #FF9800;
+}
+
+.card-value.medium-risk::before {
+    content: "";
+}
+
+.low-risk {
+    color: #4CAF50;
+    border-left: 3px solid #4CAF50;
+    padding-left: 0.5rem !important;
+}
+
+/* CORRECTION: Désactiver l'icône pour les éléments .card-value pour éviter "iFAIBLE" */
+.risk-list .low-risk::before {
+    content: "ℹ";
+    color: #4CAF50;
+}
+
+/* Ne pas ajouter d'icône aux card-value */
+.card-value.low-risk::before {
+    content: "";
+}
+
+.placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Statuts de végétation */
+.status-excellent {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.status-good {
+    color: #8BC34A;
+    font-weight: bold;
+}
+
+.status-moderate {
+    color: #FFC107;
+    font-weight: bold;
+}
+
+.status-poor {
+    color: #FF5722;
+    font-weight: bold;
+}
+
+.status-wet {
+    color: #2196F3;
+    font-weight: bold;
+}
+
+/* Analyse de végétation */
+.vegetation-analysis-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.indicator-summary {
+    flex: 1;
+    min-width: 200px;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.indicator-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.indicator-status {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.indicator-explanation {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.vegetation-recommendation {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #effaf3;
+    border-radius: 5px;
+    border-left: 4px solid #4CAF50;
+}
+
+.vegetation-recommendation h4 {
+    margin-top: 0;
+    color: #2E7D32;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .risk-gauges {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gauge-container {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    
+    .vegetation-analysis-summary {
+        flex-direction: column;
+    }
+    
+    .indicator-summary {
+        width: 100%;
+    }
+}

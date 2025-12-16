@@ -1,0 +1,30 @@
+/* Styles pour les indicateurs de nouveaux contenus dans les onglets */
+.tab-button {
+    position: relative;
+}
+
+.new-content-indicator {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background-color: #FF5722;
+    border-radius: 50%;
+    display: none;
+}
+
+.tab-button.has-new-content .new-content-indicator {
+    display: block;
+}
+
+/* Animation subtile de pulsation pour attirer l'attention */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.new-content-indicator {
+    animation: pulse 2s infinite ease-in-out;
+}

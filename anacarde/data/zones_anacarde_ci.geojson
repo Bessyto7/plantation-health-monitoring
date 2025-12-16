@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "name": "Zone Zanzan",
+        "region": "Bondoukou-Bouna-Tanda",
+        "production": "Forte",
+        "description": "Une des principales régions productrices d'anacarde en Côte d'Ivoire, avec des conditions climatiques favorables"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-3.5, 7.5],
+          [-2.5, 7.5],
+          [-2.5, 9.0],
+          [-3.5, 9.0],
+          [-3.5, 7.5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "name": "Zone Savanes",
+        "region": "Korhogo-Ferkessédougou",
+        "production": "Très forte",
+        "description": "Zone traditionnelle de production d'anacarde avec des plantations bien établies"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.0, 9.2],
+          [-5.0, 9.2],
+          [-5.0, 10.0],
+          [-6.0, 10.0],
+          [-6.0, 9.2]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "name": "Zone Woroba",
+        "region": "Séguéla-Mankono",
+        "production": "Forte",
+        "description": "Zone à forte densité d'anacardiers, caractérisée par un climat à deux saisons"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-7.0, 7.8],
+          [-6.0, 7.8],
+          [-6.0, 8.5],
+          [-7.0, 8.5],
+          [-7.0, 7.8]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "name": "Zone Bandama",
+        "region": "Dabakala",
+        "production": "Moyenne à forte",
+        "description": "Zone de production plus récente avec des plantations en développement"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-4.7, 8.0],
+          [-4.0, 8.0],
+          [-4.0, 8.7],
+          [-4.7, 8.7],
+          [-4.7, 8.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "name": "Zone Vallée du Bandama",
+        "region": "Katiola-Niakaramadougou",
+        "production": "Moyenne",
+        "description": "Zone avec potentiel de développement et conditions favorables"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-5.5, 8.0],
+          [-4.8, 8.0],
+          [-4.8, 9.0],
+          [-5.5, 9.0],
+          [-5.5, 8.0]
+        ]]
+      }
+    }
+  ]
+}

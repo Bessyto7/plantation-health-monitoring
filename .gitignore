@@ -1,0 +1,59 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+anacarde_env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+
+# Google Earth Engine credentials
+*.json
+!anacarde/data/*.json
+!anacarde/data/*.geojson
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*_backup*
+*_old*
+
+# ML Model outputs (keep structure but not large files)
+ml_model/outputs/*.png
+ml_model/outputs/*.jpg
+ml_model/models/*.pkl
+ml_model/models/*.h5
+
+# Anacarde model outputs
+anacarde/ia_model/models/*.pth
+anacarde/ia_model/models/*.h5
+anacarde/output/logs/*.log
+
+# Generated images
+static/generated_images/*
+!static/generated_images/.gitkeep

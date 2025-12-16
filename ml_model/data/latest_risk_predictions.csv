@@ -1,0 +1,6 @@
+parcel_id,parcel_name,predicted_class,prob_healthy,prob_infected_advanced,prob_infected_early,risk_score,risk_level
+6,cacao5,infected_advanced,0.16,0.7,0.14,0.84,ÉLEVÉ
+3,cacao2,infected_early,0.17,0.21,0.62,0.83,ÉLEVÉ
+5,cacao4,healthy,0.45,0.29,0.26,0.55,MOYEN
+2,cacao1,healthy,0.7,0.2,0.1,0.30000000000000004,MOYEN
+4,cacao3,healthy,0.7,0.2,0.1,0.30000000000000004,MOYEN

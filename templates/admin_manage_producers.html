@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gérer les Producteurs - Administration</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/anacarde.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .admin-header h1 {
+            color: #2C3E50;
+            margin: 0;
+        }
+        .btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .back-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+        .add-btn {
+            background-color: #2ecc71;
+            color: white;
+            margin-left: 10px;
+        }
+        .add-btn:hover {
+            background-color: #27ae60;
+        }
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            margin-left: 10px;
+        }
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+        .producers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .producers-table th, .producers-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .producers-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+        .producers-table tr:last-child td {
+            border-bottom: none;
+        }
+        .producers-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        .action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 3px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        td .actions-container {
+            white-space: nowrap;
+            display: flex;
+            justify-content: flex-start;
+            gap: 3px;
+        }
+        .view-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        .view-btn:hover {
+            background-color: #2980b9;
+        }
+        .edit-btn {
+            background-color: #f39c12;
+            color: white;
+        }
+        .edit-btn:hover {
+            background-color: #d35400;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        .no-producers {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: #7f8c8d;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-modal:hover,
+        .close-modal:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: #e74c3c;
+        }
+        .close-modal {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-modal:hover {
+            color: #555;
+        }
+        .modal-footer {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .cancel-btn {
+            background-color: #95a5a6;
+            color: white;
+            margin-right: 10px;
+        }
+        .cancel-btn:hover {
+            background-color: #7f8c8d;
+        }
+        .confirm-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .confirm-btn:hover {
+            background-color: #c0392b;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .admin-footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Gérer les Producteurs</h1>
+            <div>
+                <a href="/admin_dashboard" class="btn back-btn">Retour</a>
+                <a href="/admin/add_producer" class="btn add-btn">Ajouter un producteur</a>
+                <button id="logout-btn" class="btn logout-btn">Déconnexion</button>
+            </div>
+        </div>
+        
+        <div id="alert-success" class="alert alert-success">
+            Opération réussie !
+        </div>
+        
+        <div id="alert-error" class="alert alert-danger">
+            Erreur lors de l'opération.
+        </div>
+        
+        {% if users and users|length > 0 %}
+        <table class="producers-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom d'utilisateur</th>
+                    <th>Nom complet</th>
+                    <th>Email</th>
+                    <th>Date de création</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.full_name if user.full_name else 'Non spécifié' }}</td>
+                    <td>{{ user.email if user.email else 'Non spécifié' }}</td>
+                    <td>{{ user.created_at.strftime('%d/%m/%Y') if user.created_at else 'Non spécifié' }}</td>
+                    <td>
+                        <div class="actions-container">
+                            <a href="/admin/view_producer/{{ user.id }}" class="action-btn view-btn">Voir</a>
+                            <a href="/admin/edit_producer/{{ user.id }}" class="action-btn edit-btn">Modifier</a>
+                            <button class="action-btn delete-btn" data-id="{{ user.id }}" data-username="{{ user.username }}" onclick="showDeleteModal(this.dataset.id, this.dataset.username)">Supprimer</button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="no-producers">
+            <h3>Aucun producteur trouvé</h3>
+            <p>Commencez par ajouter des producteurs pour les gérer.</p>
+            <a href="/admin/add_producer" class="btn add-btn" style="margin-top: 15px;">Ajouter un producteur</a>
+        </div>
+        {% endif %}
+        
+        <div class="admin-footer">
+            <p>© 2025 Système de Surveillance des Parcelles d'Anacarde - Administration</p>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmation de suppression -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirmer la suppression</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <p>Êtes-vous sûr de vouloir supprimer le producteur <strong id="delete-user-name"></strong> ?</p>
+            <p>Cette action supprimera également toutes ses parcelles et données associées.</p>
+            <div class="modal-footer">
+                <button id="cancel-delete" class="btn cancel-btn">Annuler</button>
+                <button id="confirm-delete" class="btn confirm-btn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables pour stocker l'ID de l'utilisateur à supprimer
+        let userIdToDelete = null;
+        
+        // Fonction pour afficher le modal de suppression
+        function showDeleteModal(userId, username) {
+            userIdToDelete = userId;
+            document.getElementById('delete-user-name').textContent = username;
+            document.getElementById('delete-modal').style.display = 'block';
+        }
+        
+        // Fermer le modal quand on clique sur la croix
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('delete-modal').style.display = 'none';
+        });
+        
+        // Fermer le modal quand on clique sur Annuler
+        document.getElementById('cancel-delete').addEventListener('click', function() {
+            document.getElementById('delete-modal').style.display = 'none';
+        });
+        
+        // Confirmer la suppression
+        document.getElementById('confirm-delete').addEventListener('click', function() {
+            if (userIdToDelete) {
+                // Appel à l'API pour supprimer le producteur
+                fetch(`/admin/delete_producer/${userIdToDelete}`, {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Fermer le modal
+                    document.getElementById('delete-modal').style.display = 'none';
+                    
+                    if (data.status === 'success') {
+                        // Afficher le message de succès
+                        document.getElementById('alert-success').textContent = 'Producteur supprimé avec succès.';
+                        document.getElementById('alert-success').style.display = 'block';
+                        document.getElementById('alert-error').style.display = 'none';
+                        
+                        // Recharger la page après quelques secondes
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
+                    } else {
+                        // Afficher le message d'erreur
+                        document.getElementById('alert-error').textContent = data.message || 'Erreur lors de la suppression du producteur.';
+                        document.getElementById('alert-error').style.display = 'block';
+                        document.getElementById('alert-success').style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    document.getElementById('alert-error').textContent = 'Erreur de connexion au serveur.';
+                    document.getElementById('alert-error').style.display = 'block';
+                    document.getElementById('alert-success').style.display = 'none';
+                    document.getElementById('delete-modal').style.display = 'none';
+                });
+            }
+        });
+        
+        // Gestion de la déconnexion - utilisation de la redirection directe
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            // Redirection directe vers la route /logout qui gère la déconnexion côté serveur
+            window.location.href = '/logout';
+        });
+        
+        // Fermer le modal si on clique en dehors
+        window.addEventListener('click', function(event) {
+            if (event.target === document.getElementById('delete-modal')) {
+                document.getElementById('delete-modal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

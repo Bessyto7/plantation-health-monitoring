@@ -1,0 +1,80 @@
+/* Style de la barre d'action verte en bas - comme sur l'image 2 */
+.bottom-action-bar {
+    position: relative;
+    width: 100%;
+    background-color: #8BC34A;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+/* Correction de la position du bouton Analyser - style de l'image 2 */
+#analyze-parcel-button {
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    background-color: #8BC34A;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: center;
+    border-radius: 4px;
+}
+
+#analyze-parcel-button:hover {
+    background-color: #7CB342;
+}
+
+#analyze-parcel-button.disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Style spécifique pour l'indicateur de chargement */
+.analysis-loader {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: none !important; /* Masqué par défaut - TRÈS IMPORTANT */
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 9999 !important;
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.analysis-loader .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px !important;
+    height: 60px !important;
+    border: 6px solid #f3f3f3 !important;
+    border-top: 6px solid #3498db !important;
+}
+
+.analysis-loader p {
+    position: absolute;
+    top: calc(50% + 40px);
+    width: 100%;
+    text-align: center;
+    font-size: 18px !important;
+    font-weight: bold !important;
+}
+
+/* Forcer la valeur du risque d'anthracnose */
+.info-card:nth-child(3) .card-value,
+#anthracnose-risk-value,
+[id*="anthracnose"][id*="risk"] {
+    color: green !important;
+}

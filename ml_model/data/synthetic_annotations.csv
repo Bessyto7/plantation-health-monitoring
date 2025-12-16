@@ -1,0 +1,6 @@
+parcel_id,parcel_name,elevation_mean,aspect_mean,temp_mean,precipitation_sum,forest_distance,forest_cover_pct,has_rgb_image,has_ndvi_image,label
+2,cacao1,325.0,165.9,26.8,120.0,0.0,15.8,True,True,healthy
+3,cacao2,182.6,97.4,25.4,120.0,0.0,50.2,True,True,infected_early
+4,cacao3,360.3,194.5,28.7,120.0,0.0,17.4,True,True,healthy
+5,cacao4,147.4,167.7,25.0,120.0,123.7,25.9,False,False,healthy
+6,cacao5,104.0,168.8,24.9,120.0,0.0,62.4,False,False,infected_advanced

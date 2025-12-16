@@ -1,0 +1,79 @@
+/* Styles pour les images satellites */
+.satellite-images {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.satellite-images h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Disposition horizontale (en ligne) des images satellites */
+.images-grid {
+    display: flex;
+    flex-direction: row; /* Images en ligne */
+    flex-wrap: wrap; /* Permet le retour à la ligne sur petits écrans */
+    gap: 20px; /* Espace entre les images */
+    justify-content: center;
+}
+
+.image-container {
+    flex: 1;
+    min-width: 300px; /* Largeur minimale pour s'assurer que les images sont assez grandes */
+    max-width: 45%; /* Largeur maximale pour avoir 2 images par ligne */
+    margin-bottom: 15px;
+}
+
+.image-container h5 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #444;
+}
+
+.satellite-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+/* Légende NDVI */
+.ndvi-legend {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 10px;
+    padding: 5px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 0 5px;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 2px;
+}
+
+.legend-label {
+    font-size: 12px;
+    color: #555;
+}
+
+.image-note {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    font-style: italic;
+}

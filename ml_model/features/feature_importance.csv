@@ -1,0 +1,7 @@
+Feature,Importance
+elevation_mean,0.2217631738338378
+forest_distance,0.2143906657239484
+precipitation_sum,0.19800538995804123
+forest_cover_pct,0.1774401512631566
+aspect_mean,0.1404989827656981
+temp_mean,0.047901636455317684

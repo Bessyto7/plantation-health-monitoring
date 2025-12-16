@@ -1,0 +1,172 @@
+{
+  "parcelles": [
+    {
+      "id": 1001,
+      "nom": "Plantation Bondoukou Est",
+      "region": "Zanzan",
+      "surface_ha": 3.8,
+      "description": "Plantation mature avec des arbres de 6-8 ans, zone à forte production d'anacarde",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -2.7945, 8.0415
+        ], [
+          -2.7965, 8.0415
+        ], [
+          -2.7965, 8.0435
+        ], [
+          -2.7945, 8.0435
+        ], [
+          -2.7945, 8.0415
+        ]]]
+      }
+    },
+    {
+      "id": 1002,
+      "nom": "Coopérative de Korhogo",
+      "region": "Savanes",
+      "surface_ha": 5.2,
+      "description": "Parcelle de la coopérative locale, variété d'anacarde à haut rendement",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -5.6314, 9.4385
+        ], [
+          -5.6344, 9.4385
+        ], [
+          -5.6344, 9.4405
+        ], [
+          -5.6314, 9.4405
+        ], [
+          -5.6314, 9.4385
+        ]]]
+      }
+    },
+    {
+      "id": 1003,
+      "nom": "Plantation de Mankono",
+      "region": "Woroba",
+      "surface_ha": 4.7,
+      "description": "Plantation en zone forestière, arbres âgés de 10-12 ans avec bon ombrage",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -6.1894, 8.0565
+        ], [
+          -6.1924, 8.0565
+        ], [
+          -6.1924, 8.0595
+        ], [
+          -6.1894, 8.0595
+        ], [
+          -6.1894, 8.0565
+        ]]]
+      }
+    },
+    {
+      "id": 1004,
+      "nom": "Ferme expérimentale de Dabakala",
+      "region": "Bandama",
+      "surface_ha": 2.5,
+      "description": "Parcelle de recherche avec différentes variétés d'anacardiers, zone sensible à l'anthracnose",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -4.4287, 8.3625
+        ], [
+          -4.4307, 8.3625
+        ], [
+          -4.4307, 8.3645
+        ], [
+          -4.4287, 8.3645
+        ], [
+          -4.4287, 8.3625
+        ]]]
+      }
+    },
+    {
+      "id": 1005,
+      "nom": "Grande plantation de Séguéla",
+      "region": "Woroba",
+      "surface_ha": 8.3,
+      "description": "Grande exploitation commerciale avec irrigation, située en zone de précipitations modérées",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -6.6724, 7.9618
+        ], [
+          -6.6764, 7.9618
+        ], [
+          -6.6764, 7.9638
+        ], [
+          -6.6724, 7.9638
+        ], [
+          -6.6724, 7.9618
+        ]]]
+      }
+    },
+    {
+      "id": 1006,
+      "nom": "Plantation communautaire de Tanda",
+      "region": "Zanzan",
+      "surface_ha": 3.2,
+      "description": "Plantation gérée par la communauté locale, zone humide favorable à l'anthracnose",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -3.1685, 7.8043
+        ], [
+          -3.1705, 7.8043
+        ], [
+          -3.1705, 7.8063
+        ], [
+          -3.1685, 7.8063
+        ], [
+          -3.1685, 7.8043
+        ]]]
+      }
+    },
+    {
+      "id": 1007,
+      "nom": "Parcelle biologique de Bouna",
+      "region": "Zanzan",
+      "surface_ha": 4.1,
+      "description": "Plantation certifiée biologique avec très faible usage de pesticides, zone à risque d'anthracnose",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -3.0042, 9.2713
+        ], [
+          -3.0062, 9.2713
+        ], [
+          -3.0062, 9.2733
+        ], [
+          -3.0042, 9.2733
+        ], [
+          -3.0042, 9.2713
+        ]]]
+      }
+    },
+    {
+      "id": 1008,
+      "nom": "Ferme familiale de Ferkessédougou",
+      "region": "Savanes",
+      "surface_ha": 2.8,
+      "description": "Petite plantation familiale traditionnelle, arbres matures de 15+ ans",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[
+          -5.1956, 9.5932
+        ], [
+          -5.1976, 9.5932
+        ], [
+          -5.1976, 9.5952
+        ], [
+          -5.1956, 9.5952
+        ], [
+          -5.1956, 9.5932
+        ]]]
+      }
+    }
+  ]
+}

@@ -48,12 +48,22 @@ ml_model/outputs/*.png
 ml_model/outputs/*.jpg
 ml_model/models/*.pkl
 ml_model/models/*.h5
+ml_model/data/*.csv
 
 # Anacarde model outputs
 anacarde/ia_model/models/*.pth
 anacarde/ia_model/models/*.h5
+anacarde/ia_model/data/*.rar
+anacarde/ia_model/data/*.zip
+anacarde/ia_model/data/sample/
 anacarde/output/logs/*.log
 
 # Generated images
 static/generated_images/*
 !static/generated_images/.gitkeep
+
+# Large files
+*.rar
+*.zip
+*.tar.gz
+*.7z

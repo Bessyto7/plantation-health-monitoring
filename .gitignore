@@ -53,7 +53,6 @@ ml_model/data/*.csv
 # Anacarde model outputs
 anacarde/ia_model/models/*.pth
 anacarde/ia_model/models/*.h5
-anacarde/ia_model/data/*.rar
 anacarde/ia_model/data/*.zip
 anacarde/ia_model/data/sample/
 anacarde/output/logs/*.log
@@ -67,3 +66,4 @@ static/generated_images/*
 *.zip
 *.tar.gz
 *.7z
+!anacarde/ia_model/data/*.rar
